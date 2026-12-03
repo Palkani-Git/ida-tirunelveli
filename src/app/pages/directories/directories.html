@@ -1,0 +1,79 @@
+<main id="main">
+
+<!-- ================= PAGE HERO (Directories) ================= -->
+<section class="hero phero ev-hero dr-hero" id="top">
+  <div class="hero-card">
+    <div class="hc-bg" aria-hidden="true"></div>
+    <div class="layer stage pcards-stage" aria-hidden="true">
+      <div class="layer rings"><i></i><i></i><i></i></div>
+      <div class="pc-w w1" data-px="16"><div class="pc"><span class="av">AK</span><div><b>Dr. P. Anitha Kumari</b><small>BDS, MDS · Orthodontics</small></div></div></div>
+      <div class="pc-w w2" data-px="26"><div class="pc"><span class="av">KA</span><div><b>Dr. K. Arun Prakash</b><small>BDS, MDS · Endodontics</small></div></div></div>
+      <div class="pc-w w3" data-px="36"><div class="pc"><span class="av">LP</span><div><b>Dr. R. Lakshmi Priya</b><small>BDS, MDS · Paediatric</small></div></div></div>
+      <span class="spark" style="left:6%;top:8%"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+      <span class="spark" style="right:4%;top:2%;width:14px;height:14px;animation-delay:-1.2s"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+    </div>
+    <span class="orb3 b hide-m" style="width:40px;height:40px;right:46%;top:12%" data-depth="0.45" data-px="44" aria-hidden="true"><i></i></span>
+    <span class="orb3 p" style="width:22px;height:22px;right:4%;bottom:12%" data-depth="0.6" data-px="60" aria-hidden="true"><i style="animation-delay:-2s"></i></span>
+
+    <div class="hero-in">
+      <div class="hero-copy dr-copy">
+        <nav class="crumb hin" aria-label="Breadcrumb"><a routerLink="/" data-home>Home</a><span aria-hidden="true">/</span><span aria-current="page">Directories</span></nav>
+        <p class="eyebrow hin e2">Member dentists · Tirunelveli district</p>
+        <h1><span class="ln"><span><em>Find a dentist</em></span></span></h1>
+        <p class="lede hin e4">Search the branch's member dentists by name, specialty or area. Every listing is shared with the member's consent.</p>
+        <div class="ctas hin e5">
+          <a class="pill white lg" href="#list" id="heroSearch">Search the directory <span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></a>
+          <span class="hero-count"><b id="heroCount">48</b> member dentists listed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 DIRECTORY ============ -->
+<section class="sec" id="list">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="l"><p class="eyebrow">01 · Directory</p><h2>Member dentists</h2><p class="intro">Type a doctor's name, a clinic, a specialty or an area. Results update as you type.</p></div>
+    </div>
+
+    <div class="dtool" id="dtool">
+      <div class="dsearch" id="dsearch">
+        <label for="dq" class="sr-only">Search dentists</label>
+        <svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="dq" type="search" placeholder="Search doctors, clinics, specialties, areas" autocomplete="off" spellcheck="false" maxlength="60"
+          role="combobox" aria-expanded="false" aria-controls="dsug" aria-autocomplete="list" aria-describedby="dqHint">
+        <span class="ds-spin" aria-hidden="true"></span>
+        <button class="ds-clear" type="button" id="dqClear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <kbd class="ds-kbd" aria-hidden="true">/</kbd>
+        <ul class="dsug" id="dsug" role="listbox" aria-label="Suggestions" hidden></ul>
+      </div>
+      <label class="dsort"><span>Sort</span>
+        <select id="drSort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="spec">Specialty</option><option value="area">Area</option></select>
+      </label>
+    </div>
+    <p class="dq-hint" id="dqHint">Try: <button type="button" data-try="Orthodontics">Orthodontics</button><button type="button" data-try="Palayamkottai">Palayamkottai</button><button type="button" data-try="Lakshmi">Lakshmi</button></p>
+
+    <div class="dr-meta"><span id="resCount" aria-live="polite"></span></div>
+    <div class="dgrid" id="docs" aria-busy="true"></div>
+    <div class="ga-more">
+      <button class="pill dark" type="button" id="drMore" hidden>Show more dentists <span class="orb"><svg><use href="#i-plus"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ABOUT THIS LISTING ============ -->
+<section class="sec tint camp-sec" id="listing">
+  <div class="wrap">
+    <div class="howto reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+      <div class="howto-t">
+        <h3>About this listing</h3>
+        <p>The listing is for information only and shows professional details shared with each member's consent. To update your details, or to be removed, contact the branch office. Listings in this preview are sample data.</p>
+      </div>
+      <a class="pill glass" href="#" data-soon="Only Home, About and Directories are in this preview">Contact the office <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+</main>

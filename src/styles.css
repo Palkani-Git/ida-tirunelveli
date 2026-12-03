@@ -1,0 +1,7 @@
+@import './styles/home.css';
+@import './styles/about.css';
+@import './styles/directories.css';
+
+/* Angular host elements must not create boxes, so the original CSS keeps working */
+app-root { display: block; }
+app-header, app-footer, app-home, app-about, app-directories { display: contents; }
