@@ -1,0 +1,270 @@
+<!-- Contact page: the page markup. Behaviour is in public/js/contact.js, styles in contact.css. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Loader -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-item ld-orb"><svg class="ld-svg" viewBox="0 0 120 120">
+    <defs>
+      <linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2CC7F2"/><stop offset=".55" stop-color="#1E6BFF"/><stop offset="1" stop-color="#0B3BC0"/></linearGradient>
+      <linearGradient id="ldf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb4ff"/><stop offset="1" stop-color="#1650e6"/></linearGradient>
+      <clipPath id="ldClip"><path d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z"/></clipPath>
+    </defs>
+    <circle class="ld-halo" cx="60" cy="60" r="54"/>
+    <circle class="ld-track" cx="60" cy="60" r="54"/>
+    <circle class="ld-ring" id="ldRing" cx="60" cy="60" r="54" pathLength="100" transform="rotate(-90 60 60)"/>
+    <path class="ld-base" d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z"/>
+    <g clip-path="url(#ldClip)"><g id="ldLiquid" transform="translate(0 96)"><path class="ld-wave" d="M-40 0q10-3.5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V80H-40z" fill="url(#ldf)"/></g>
+      <path class="ld-gloss" d="M41 41c4-5 10-6 15-3"/></g>
+    <path class="ld-tooth" d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z" pathLength="100"/>
+    <g id="ldDot" transform="rotate(0 60 60)"><circle class="ld-dot" cx="60" cy="6" r="3.6"/></g>
+  </svg></div>
+  <div class="ld-item ld-name"><img class="ld-logo" src="/assets/ida-mark.png" width="419" height="144" alt="">Indian Dental Association<small>Tirunelveli Branch</small></div>
+  <div class="ld-item" id="ld-count">000</div>
+</div>
+
+<!-- Shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfd6ff"/><stop offset=".45" stop-color="#4d8dff"/><stop offset="1" stop-color="#0a3aa8"/></linearGradient>
+    <linearGradient id="blueStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4d8dff" stop-opacity=".25"/><stop offset=".5" stop-color="#1e6bff"/><stop offset="1" stop-color="#4d8dff" stop-opacity=".3"/></linearGradient>
+    <symbol id="idaMark" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="url(#g1)"/>
+      <circle cx="32" cy="32" r="26.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M22 20c3-2.6 6.4-2.6 10 0 3.6-2.6 7-2.6 10 0 3 2.8 2.8 8.6.6 13.4-1.2 2.6-1.6 5-2 8.6-.4 3.4-1.4 5.4-3 5.4-1.8 0-2.4-2.4-2.8-5.2-.4-2.8-1.2-4.2-2.8-4.2s-2.4 1.4-2.8 4.2c-.4 2.8-1 5.2-2.8 5.2-1.6 0-2.6-2-3-5.4-.4-3.6-.8-6-2-8.6-2.2-4.8-2.4-10.6.6-13.4z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-tooth" viewBox="24 25 72 72"><path d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <path id="toothOl" pathLength="80" d="M7.5 3.5c1.6-1 3.1-.8 4.5.2 1.4-1 2.9-1.2 4.5-.2 2.2 1.4 2.4 4.8 1.2 7.6-.7 1.6-.9 3.2-1.2 5.6-.3 2.4-1 3.8-2.1 3.8-1.2 0-1.6-1.6-1.9-3.5-.2-1.4-.5-2.4-1.5-2.4s-1.3 1-1.5 2.4c-.3 1.9-.7 3.5-1.9 3.5-1.1 0-1.8-1.4-2.1-3.8-.3-2.4-.5-4-1.2-5.6C5.1 8.3 5.3 4.9 7.5 3.5z"/>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tl">
+      <a href="tel:+917397462025">+91 73974 62025</a><span class="dot hide-sm" aria-hidden="true"></span>
+      <a class="hide-sm" href="mailto:idatirunelveli@gmail.com">idatirunelveli@gmail.com</a><span class="dot hide-sm" aria-hidden="true"></span>
+      <a class="hide-sm" href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">Instagram · @ida_tirunelveli</a>
+    </div>
+    <div class="tr">Indian Dental Association · Tirunelveli Branch</div>
+  </div>
+</div>
+
+<header class="site-header" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="IDA Tirunelveli Branch, home">
+      <img class="brand-logo" src="/assets/ida-mark.png" width="419" height="144" alt="">
+      <span><b>Tirunelveli Branch</b><small>Indian Dental Association</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/directories">Directories</a>
+      <a href="/gallery">Gallery</a>
+      
+      <a href="/calendar">Calendar</a>
+      <a href="/matrimony">Matrimony</a>
+      <a href="/careers">Careers</a>
+      <a href="#top" aria-current="page">Contact</a>
+    </nav>
+    <div class="h-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search this website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="pill dark" href="#top">Contact us <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="d-head">
+    <span class="brand"><img class="brand-logo" src="/assets/ida-mark.png" width="419" height="144" alt=""><span><b>Tirunelveli Branch</b><small>Indian Dental Association</small></span></span>
+    <button class="icon-btn" type="button" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="/">Home <span>01</span></a>
+    <a href="/about">About, history &amp; leadership <span>02</span></a>
+    <a href="/directories">Directories <span>03</span></a>
+    <a href="/gallery">Gallery <span>04</span></a>
+    
+    <a href="/calendar">Calendar <span>05</span></a>
+    <a href="/matrimony">Matrimony <span>06</span></a>
+    <a href="/careers">Careers <span>07</span></a>
+    <a href="#top" aria-current="page">Contact <span>08</span></a>
+  </nav>
+  <a class="pill dark" href="#top">Contact us <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+</aside>
+
+<main id="main">
+
+<!-- ================= PAGE HERO (Contact) ================= -->
+<section class="hero phero ev-hero ct-hero" id="top">
+  <div class="hero-card">
+    <div class="hc-bg" aria-hidden="true"></div>
+    <div class="layer stage map-stage" aria-hidden="true">
+      <div class="layer rings"><i></i><i></i><i></i></div>
+      <div class="layer mcard-w" data-px="20"><div class="mcard"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="640" height="400" fill="#eef4fe"/>
+            <path d="M-20 300 C120 260 220 330 360 290 S560 240 680 270" fill="none" stroke="#bfe3f5" stroke-width="34"/>
+            <g stroke="#fff" stroke-width="12" fill="none"><path d="M0 120 L640 170"/><path d="M180 0 L260 400"/><path d="M420 0 L380 400"/><path d="M0 220 L640 210"/></g>
+            <g stroke="#d5e1f5" stroke-width="2" fill="none"><path d="M0 120 L640 170"/><path d="M180 0 L260 400"/><path d="M420 0 L380 400"/><path d="M0 220 L640 210"/></g>
+            <g fill="#dfe8f8"><rect x="40" y="20" width="110" height="80" rx="6"/><rect x="290" y="30" width="100" height="100" rx="6"/><rect x="460" y="40" width="140" height="90" rx="6"/><rect x="40" y="140" width="120" height="60" rx="6"/><rect x="470" y="230" width="140" height="40" rx="6"/></g>
+            <text x="300" y="370" font-family="Inter,sans-serif" font-size="13" fill="#5f8fb0" letter-spacing="2">THAMIRABARANI</text>
+            <circle cx="320" cy="168" r="30" fill="#4d8dff" fill-opacity=".25"><animate attributeName="r" values="18;40;18" dur="2.6s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values=".4;0;.4" dur="2.6s" repeatCount="indefinite"/></circle>
+            <path d="M320 178s14-12 14-24a14 14 0 1 0-28 0c0 12 14 24 14 24z" fill="#0b47d1"/><circle cx="320" cy="154" r="5" fill="#fff"/>
+          </svg><span class="mpin"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span></div></div>
+      <div class="layer chip-w cw1" data-px="38"><span class="qchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 73974 62025</span></div>
+      <div class="layer chip-w cw2" data-px="30"><span class="qchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>idatirunelveli@gmail.com</span></div>
+      <span class="spark" style="right:8%;top:8%"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+    </div>
+    <span class="orb3 b hide-m" style="width:40px;height:40px;right:46%;top:14%" data-depth="0.45" data-px="44" aria-hidden="true"><i></i></span>
+    <span class="orb3 p hide-m" style="width:22px;height:22px;right:40%;bottom:8%" data-depth="0.6" data-px="60" aria-hidden="true"><i style="animation-delay:-2s"></i></span>
+
+    <div class="gcard c2 ct-gc hin e6" data-px="34"><div class="gcard-in float">
+      <div class="gc-head"><span>Branch office</span><span class="gc-dot"></span></div>
+      <div class="gc-val">Palayamkottai</div>
+      <div class="gc-desc">Johnson Dental Care · Shanthi Nagar First Street</div>
+    </div></div>
+
+    <div class="hero-in">
+      <div class="hero-copy">
+        <nav class="crumb hin" aria-label="Breadcrumb"><a href="/" data-home>Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+        <p class="eyebrow hin e2">Enquiries · Camps · Media</p>
+        <h1><span class="ln"><span><em>Contact the branch</em></span></span></h1>
+        <p class="lede hin e4">Office address, phone and email for general enquiries, programme questions, camp requests and media contact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true" style="margin-top:14px"><div class="track" id="strip"></div></div>
+
+<!-- ============ 01 ENQUIRY ============ -->
+<section class="sec" id="enquiry">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="l"><p class="eyebrow">01 · Enquiry</p><h2>Send an enquiry</h2><p class="intro">No account needed. We reply within 2 working days.</p></div>
+    </div>
+    <div class="contact">
+      <div class="form-card reveal">
+        
+        <p class="hint">Fields marked <span style="color:var(--blue-deep)">*</span> are required.</p>
+        <form id="enq" novalidate>
+          <div class="frow">
+            <div class="field"><label for="c-name">Full name <i>*</i></label><input class="in" id="c-name" name="name" required autocomplete="name" placeholder="Your name"><span class="err" id="c-name-err">Please enter your name.</span></div>
+            <div class="field"><label for="c-phone">Phone</label><input class="in" id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98000 00000"></div>
+          </div>
+          <div class="field"><label for="c-email">Email address <i>*</i></label><input class="in" id="c-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><span class="err" id="c-email-err">Please enter an email address like name@example.com.</span></div>
+          <div class="field"><label for="c-subject">Subject <i>*</i></label><select class="in" id="c-subject" name="subject" required><option>General enquiry</option><option>CDE programme enquiry</option><option>Awareness camp request</option><option>Media / press</option></select></div>
+          <div class="field"><label for="c-msg">Message <i>*</i></label><textarea class="in" id="c-msg" maxlength="1000" name="message" required placeholder="How can the branch help?"></textarea><span class="cc" id="c-msg-cc" aria-live="polite">0 / 1000</span><span class="err" id="c-msg-err">Please write a short message.</span></div>
+          <label class="chk" for="c-consent"><input type="checkbox" id="c-consent" required><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>I agree that the branch office may use these details only to reply to this enquiry. <i>*</i></span></label><span class="err" id="c-consent-err">Please tick this box so the office can reply to you.</span>
+          <div class="submit-row"><button class="pill dark lg" type="submit" id="c-submit">Send enquiry <span class="orb"><svg><use href="#i-arrow"/></svg></span></button><span style="font-size:13px;color:var(--ink-3)">Opens your email app, addressed to idatirunelveli@gmail.com.</span></div>
+          <div class="form-status" id="c-status" role="status"></div>
+        </form>
+      </div>
+      <div class="reveal" data-delay=".1">
+        <div class="info">
+          <div class="tile"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><b>Branch office</b><p>Johnson Dental Care, 4/148, Shanthi Nagar First Street, Palayamkottai, Tirunelveli 627002, Tamil Nadu</p></div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Phone</b><p><a href="tel:+917397462025">+91 73974 62025</a><br>Dr. G. Priya Johnson, Hon. Secretary</p></div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><p><a href="mailto:idatirunelveli@gmail.com">idatirunelveli@gmail.com</a></p></div></div>
+          <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></span><div><b>Instagram</b><p><a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">@ida_tirunelveli</a></p></div></div>
+        </div>
+        <div class="map">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map illustration of Palayamkottai">
+            <rect width="640" height="400" fill="#eef4fe"/>
+            <path d="M-20 300 C120 260 220 330 360 290 S560 240 680 270" fill="none" stroke="#bfe3f5" stroke-width="34"/>
+            <g stroke="#fff" stroke-width="12" fill="none"><path d="M0 120 L640 170"/><path d="M180 0 L260 400"/><path d="M420 0 L380 400"/><path d="M0 220 L640 210"/></g>
+            <g stroke="#d5e1f5" stroke-width="2" fill="none"><path d="M0 120 L640 170"/><path d="M180 0 L260 400"/><path d="M420 0 L380 400"/><path d="M0 220 L640 210"/></g>
+            <g fill="#dfe8f8"><rect x="40" y="20" width="110" height="80" rx="6"/><rect x="290" y="30" width="100" height="100" rx="6"/><rect x="460" y="40" width="140" height="90" rx="6"/><rect x="40" y="140" width="120" height="60" rx="6"/><rect x="470" y="230" width="140" height="40" rx="6"/></g>
+            <text x="300" y="370" font-family="Inter,sans-serif" font-size="13" fill="#5f8fb0" letter-spacing="2">THAMIRABARANI</text>
+            <circle cx="320" cy="168" r="30" fill="#4d8dff" fill-opacity=".25"><animate attributeName="r" values="18;40;18" dur="2.6s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values=".4;0;.4" dur="2.6s" repeatCount="indefinite"/></circle>
+            <path d="M320 178s14-12 14-24a14 14 0 1 0-28 0c0 12 14 24 14 24z" fill="#0b47d1"/><circle cx="320" cy="154" r="5" fill="#fff"/>
+          </svg>
+          <span class="pin-card"><b>Johnson Dental Care</b> · Palayamkottai</span>
+          <a class="pill glass" href="https://www.google.com/maps/search/?api=1&amp;query=Palayamkottai%2C+Tirunelveli" target="_blank" rel="noopener">Get directions <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 COMMITTEE CONTACTS ============ -->
+<section class="sec tint" id="committee">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="l"><p class="eyebrow">02 · Office bearers</p><h2>Committee contacts</h2><p class="intro">Who to reach for what. Messages go through the branch office, so personal numbers are not published.</p></div>
+      <a class="pill glass" href="/about#bearers">Meet the office bearers <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div class="ptable roles reveal">
+      <table>
+        <thead><tr><th>Role</th><th>Name</th><th>Contact</th></tr></thead>
+        <tbody><tr><td><b>President</b></td><td>Dr. G. Kanchana Suresh</td><td><span class="via">via branch office</span></td></tr><tr><td><b>Hon. Secretary</b></td><td>Dr. G. Priya Johnson</td><td><a class="view" href="mailto:idatirunelveli@gmail.com">idatirunelveli@gmail.com</a></td></tr><tr><td><b>Treasurer</b></td><td>Dr. S. Bruntha Prakash</td><td><span class="via">via branch office</span></td></tr><tr><td><b>Convenor, CDE</b></td><td>Dr. V. Amalorpavam</td><td><span class="via">via branch office</span></td></tr><tr><td><b>Convenor, CDH</b></td><td>Dr. S. Anu Krishnakumar</td><td><span class="via">via branch office</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-top reveal">
+      <div class="l"><p class="eyebrow">03 · Common questions</p><h2>Before you write</h2><p class="intro">Public questions about the association, its programmes and its work.</p></div>
+    </div>
+    <div class="faq reveal">
+<details open><summary><span class="fn">01</span><h3>What is the Indian Dental Association?</h3><span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><div class="fa"><p>The Indian Dental Association is the national professional body for dentists in India. The Tirunelveli Branch is one of its local branches, serving member dentists across the district.</p></div></details>
+<details><summary><span class="fn">02</span><h3>What does the Tirunelveli branch do?</h3><span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><div class="fa"><p>The branch runs continuing dental education (CDE) for dentists, community dental health (CDH) camps, public awareness campaigns, and represents the profession locally.</p></div></details>
+<details><summary><span class="fn">03</span><h3>Can I request a dental camp for my school?</h3><span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><div class="fa"><p>Yes. Choose "Awareness camp request" in the form above and include the location, the number of participants and your preferred dates.</p></div></details>
+<details><summary><span class="fn">04</span><h3>Does the branch provide dental treatment?</h3><span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><div class="fa"><p>No. The branch is a professional association, not a clinic. To find a dentist, use the <a href="/directories">Directories</a> page. Camps and referrals are arranged separately.</p></div></details>
+<details><summary><span class="fn">05</span><h3>How do I get reports or circulars?</h3><span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><div class="fa"><p>Public circulars and reports are available from the branch office. Write to us using the form above.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="bloom a"></span><span class="bloom b"></span>
+  <div class="marq" aria-hidden="true"><div class="track" id="fmarq"></div></div>
+  <div class="f-body">
+    <div class="wrap">
+      <div class="f-grid">
+        <div>
+          <div class="f-logos"><span class="f-logo"><img src="/assets/ida-logo.jpg" width="410" height="266" loading="lazy" alt="IDA, Indian Dental Association, Tirunelveli Branch logo"></span><span class="f-logo"><img src="/assets/ida-kudumbam.jpg" width="384" height="292" loading="lazy" alt="IDA Kudumbam (family) logo"></span></div>
+          <p class="f-about">The public information website of the Indian Dental Association, Tirunelveli Branch: the association, its history, its leadership and its work.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener" aria-label="Instagram, @ida_tirunelveli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          </div>
+        </div>
+        <div class="f-col"><h4>Explore</h4><a href="/about">About, history &amp; leadership</a><a href="/directories">Directories</a><a href="/gallery">Gallery</a><a href="/calendar">Calendar</a><a href="/matrimony">Matrimony</a><a href="/careers">Careers</a><a href="#top" aria-current="page">Contact</a></div>
+        <div class="f-col"><h4>Public information</h4><a href="/gallery">Photographs</a><a href="#top">Enquiries</a><a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">Instagram</a></div>
+        <div class="f-col"><h4>Contact</h4>
+          <div class="cl"><span>Address</span><span>Johnson Dental Care, 4/148, Shanthi Nagar First Street, Palayamkottai, Tirunelveli 627002</span></div>
+          <div class="cl"><span>Email</span><span>idatirunelveli@gmail.com</span></div>
+          <div class="cl"><span>Phone</span><span>+91 73974 62025</span></div>
+          <div class="cl"><span>Social</span><span><a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">@ida_tirunelveli</a></span></div>
+        </div>
+      </div>
+      <div class="f-bottom"><span>© 2026 Indian Dental Association, Tirunelveli Branch</span></div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="search" id="searchDialog" aria-label="Search">
+  <div class="s-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="siteSearch">Search the website</label>
+    <input id="siteSearch" type="search" placeholder="Search pages and member dentists…">
+    <button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="s-body">
+    <h3>Browse by section</h3>
+    <div class="s-links"><a href="/about" data-search-close>About, history &amp; leadership</a><a href="/directories" data-search-close>Directories</a><a href="/gallery" data-search-close>Gallery</a><a href="/calendar" data-search-close>Calendar</a><a href="/matrimony" data-search-close>Matrimony</a><a href="/careers" data-search-close>Careers</a><a href="#top" data-search-close aria-current="page">Contact</a></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+

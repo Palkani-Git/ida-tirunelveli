@@ -1,0 +1,254 @@
+<!-- Gallery page: the page markup. Behaviour is in public/js/gallery.js, styles in gallery.css. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Loader -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-item ld-orb"><svg class="ld-svg" viewBox="0 0 120 120">
+    <defs>
+      <linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2CC7F2"/><stop offset=".55" stop-color="#1E6BFF"/><stop offset="1" stop-color="#0B3BC0"/></linearGradient>
+      <linearGradient id="ldf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb4ff"/><stop offset="1" stop-color="#1650e6"/></linearGradient>
+      <clipPath id="ldClip"><path d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z"/></clipPath>
+    </defs>
+    <circle class="ld-halo" cx="60" cy="60" r="54"/>
+    <circle class="ld-track" cx="60" cy="60" r="54"/>
+    <circle class="ld-ring" id="ldRing" cx="60" cy="60" r="54" pathLength="100" transform="rotate(-90 60 60)"/>
+    <path class="ld-base" d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z"/>
+    <g clip-path="url(#ldClip)"><g id="ldLiquid" transform="translate(0 96)"><path class="ld-wave" d="M-40 0q10-3.5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V80H-40z" fill="url(#ldf)"/></g>
+      <path class="ld-gloss" d="M41 41c4-5 10-6 15-3"/></g>
+    <path class="ld-tooth" d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z" pathLength="100"/>
+    <g id="ldDot" transform="rotate(0 60 60)"><circle class="ld-dot" cx="60" cy="6" r="3.6"/></g>
+  </svg></div>
+  <div class="ld-item ld-name"><img class="ld-logo" src="/assets/ida-mark.png" width="419" height="144" alt="">Indian Dental Association<small>Tirunelveli Branch</small></div>
+  <div class="ld-item" id="ld-count">000</div>
+</div>
+
+<!-- Shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfd6ff"/><stop offset=".45" stop-color="#4d8dff"/><stop offset="1" stop-color="#0a3aa8"/></linearGradient>
+    <linearGradient id="blueStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4d8dff" stop-opacity=".25"/><stop offset=".5" stop-color="#1e6bff"/><stop offset="1" stop-color="#4d8dff" stop-opacity=".3"/></linearGradient>
+    <symbol id="idaMark" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="url(#g1)"/>
+      <circle cx="32" cy="32" r="26.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M22 20c3-2.6 6.4-2.6 10 0 3.6-2.6 7-2.6 10 0 3 2.8 2.8 8.6.6 13.4-1.2 2.6-1.6 5-2 8.6-.4 3.4-1.4 5.4-3 5.4-1.8 0-2.4-2.4-2.8-5.2-.4-2.8-1.2-4.2-2.8-4.2s-2.4 1.4-2.8 4.2c-.4 2.8-1 5.2-2.8 5.2-1.6 0-2.6-2-3-5.4-.4-3.6-.8-6-2-8.6-2.2-4.8-2.4-10.6.6-13.4z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-tooth" viewBox="24 25 72 72"><path d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <path id="toothOl" pathLength="80" d="M7.5 3.5c1.6-1 3.1-.8 4.5.2 1.4-1 2.9-1.2 4.5-.2 2.2 1.4 2.4 4.8 1.2 7.6-.7 1.6-.9 3.2-1.2 5.6-.3 2.4-1 3.8-2.1 3.8-1.2 0-1.6-1.6-1.9-3.5-.2-1.4-.5-2.4-1.5-2.4s-1.3 1-1.5 2.4c-.3 1.9-.7 3.5-1.9 3.5-1.1 0-1.8-1.4-2.1-3.8-.3-2.4-.5-4-1.2-5.6C5.1 8.3 5.3 4.9 7.5 3.5z"/>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tl">
+      <a href="tel:+917397462025">+91 73974 62025</a><span class="dot hide-sm" aria-hidden="true"></span>
+      <a class="hide-sm" href="mailto:idatirunelveli@gmail.com">idatirunelveli@gmail.com</a><span class="dot hide-sm" aria-hidden="true"></span>
+      <a class="hide-sm" href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">Instagram · @ida_tirunelveli</a>
+    </div>
+    <div class="tr">Indian Dental Association · Tirunelveli Branch</div>
+  </div>
+</div>
+
+<header class="site-header" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="IDA Tirunelveli Branch, home">
+      <img class="brand-logo" src="/assets/ida-mark.png" width="419" height="144" alt="">
+      <span><b>Tirunelveli Branch</b><small>Indian Dental Association</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/directories">Directories</a>
+      <a href="#top" aria-current="page">Gallery</a>
+      
+      <a href="/calendar">Calendar</a>
+      <a href="/matrimony">Matrimony</a>
+      <a href="/careers">Careers</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="h-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search this website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="pill dark" href="/contact">Contact us <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="d-head">
+    <span class="brand"><img class="brand-logo" src="/assets/ida-mark.png" width="419" height="144" alt=""><span><b>Tirunelveli Branch</b><small>Indian Dental Association</small></span></span>
+    <button class="icon-btn" type="button" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="/">Home <span>01</span></a>
+    <a href="/about">About, history &amp; leadership <span>02</span></a>
+    <a href="/directories">Directories <span>03</span></a>
+    <a href="#top" aria-current="page">Gallery <span>04</span></a>
+    
+    <a href="/calendar">Calendar <span>05</span></a>
+    <a href="/matrimony">Matrimony <span>06</span></a>
+    <a href="/careers">Careers <span>07</span></a>
+    <a href="/contact">Contact <span>08</span></a>
+  </nav>
+  <a class="pill dark" href="/contact">Contact us <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+</aside>
+
+<main id="main">
+
+<!-- ================= PAGE HERO (Gallery) ================= -->
+<section class="hero phero ev-hero ga-hero" id="top">
+  <div class="hero-card">
+    <div class="hc-bg" aria-hidden="true"></div>
+    <div class="layer stage stack-stage" aria-hidden="true">
+      <div class="layer rings"><i></i><i></i><i></i></div>
+      <div class="ph-p p1" data-px="14"><figure><img data-fb="/assets/gallery/1tFSh04d4BTWlVkcoaPLCqH4yDwdPI2HV.jpg" alt=""></figure></div>
+      <div class="ph-p p2" data-px="22"><figure><img data-fb="/assets/gallery/1rqKTdFXI_3icdEEO8jG1K2lphbk3UTpH.jpg" alt=""></figure></div>
+      <div class="ph-p p3" data-px="30"><figure><img data-fb="/assets/gallery/1ugylOeJHmEGjg5TqbN3mbyIcbbywyX8Q.jpg" alt=""></figure></div>
+      <div class="ph-p p4" data-px="40"><figure><img data-fb="/assets/gallery/1o9QauUXPixaBPyOom3mdXYNWBHljtVy7.jpg" alt=""><figcaption data-fbc="CDE · 2022"></figcaption></figure></div>
+      <span class="spark" style="left:4%;top:8%"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+      <span class="spark" style="right:2%;top:2%;width:14px;height:14px;animation-delay:-1.2s"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+    </div>
+    <span class="orb3 b hide-m" style="width:40px;height:40px;right:47%;top:14%" data-depth="0.45" data-px="44" aria-hidden="true"><i></i></span>
+    <span class="orb3 p" style="width:22px;height:22px;right:4%;bottom:12%" data-depth="0.6" data-px="60" aria-hidden="true"><i style="animation-delay:-2s"></i></span>
+
+    <div class="gcard c2 ga-gc hin e6" data-px="34" aria-hidden="true"><div class="gcard-in float">
+      <div class="gc-head"><span>Branch archive</span><span class="gc-dot"></span></div>
+      <div class="gc-val"><span id="gcTotal">0</span> photographs</div>
+      <div class="gc-desc" id="gcDesc">Branch albums</div>
+    </div></div>
+
+    <div class="hero-in">
+      <div class="hero-copy">
+        <nav class="crumb hin" aria-label="Breadcrumb"><a href="/" data-home>Home</a><span aria-hidden="true">/</span><span aria-current="page">Gallery</span></nav>
+        <p class="eyebrow hin e2">CDE · Community · Sports · Meetings</p>
+        <h1><span class="ln"><span><em>Gallery</em></span></span></h1>
+        <p class="lede hin e4">Photographs from the branch’s CDE programmes, community dental health (CDH) programmes, sports meets and annual meetings. Tap any event to see all its photographs, or search by event name.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true" style="margin-top:14px"><div class="track" id="strip"></div></div>
+
+<!-- ============ 01 EVENT GALLERIES ============ -->
+<section class="sec" id="albums">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="l"><p class="eyebrow">01 · Events</p><h2>Event galleries</h2></div>
+      <span class="vnote" style="margin:0">Tap an event to see all its photographs</span>
+    </div>
+    <div class="fbar ga-bar reveal" role="search">
+      <div class="chips-f" role="group" aria-label="Filter by type of event">
+        <button class="fchip on" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="fchip" type="button" data-f="cde" aria-pressed="false">CDE</button>
+        <button class="fchip" type="button" data-f="camp" aria-pressed="false">Community</button>
+        <button class="fchip" type="button" data-f="sport" aria-pressed="false">Sports</button>
+        <button class="fchip" type="button" data-f="meet" aria-pressed="false">Meetings</button>
+        <span class="fglow" aria-hidden="true"></span>
+      </div>
+      <label class="fsearch"><span class="sr-only">Search events</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gaq" type="search" placeholder="Search events, places or years…" autocomplete="off"></label>
+      <label class="ysel gsort"><span class="sr-only">Sort events</span>
+        <select id="gaSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name A–Z</option><option value="most">Most photos</option></select>
+      </label>
+    </div>
+    <p class="ev-count" id="gaCount" aria-live="polite"></p>
+    <div class="albums" id="albumGrid"></div>
+    <div class="alb-more"><button class="pill dark" type="button" id="albMore" aria-expanded="false" aria-controls="albumGrid"><span class="lbl">Show all events</span> <span class="orb"><svg><use href="#i-plus"/></svg></span></button></div>
+  </div>
+</section>
+
+<!-- ============ 02 SHARE ============ -->
+<section class="sec camp-sec" id="share">
+  <div class="wrap">
+    <div class="share reveal">
+      <div class="share-ph" aria-hidden="true">
+        <img src="/assets/gallery/1kkGpm2chEZVJIhmgUECV_OER9mwdvpJs.jpg" alt=""><img src="/assets/gallery/1sU2SgyBOBLrSTCPT3krnJuPbQglr308M.jpg" alt=""><img src="/assets/gallery/1sJdtwHIk79IHepyCcTTFkmZWPOMtDNHm.jpg" alt="">
+      </div>
+      <div class="share-t">
+        <p class="eyebrow">Contribute</p>
+        <h2>Share photographs from a branch event</h2>
+        <p>Send images with the event name, date and photographer credit to the branch office for inclusion in the archive.</p>
+        <a class="pill white lg" href="/contact">Contact the office <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Event viewer: an event's photographs open here, in place -->
+<dialog class="av" id="av" aria-labelledby="avT">
+  <div class="av-in" id="avIn">
+    <header class="av-head">
+      <button class="av-back" type="button" id="avX" aria-label="Back to all events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>All events</span></button>
+      <div class="av-tt"><h2 id="avT"></h2><p id="avM"></p></div>
+    </header>
+    <div class="av-body">
+      <p class="av-about" id="avA"></p>
+      <div class="av-grid" id="avG"></div>
+      <nav class="av-foot" aria-label="Other events">
+        <button class="av-nav prev" type="button" id="avP"><small>← Previous event</small><b></b></button>
+        <button class="av-nav next" type="button" id="avN"><small>Next event →</small><b></b></button>
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<!-- Lightbox -->
+<dialog class="lb" id="lb" aria-label="Photograph viewer">
+  <div class="lb-in">
+    <div class="lb-top"><span class="lb-n" id="lbN"></span><button class="lb-x" type="button" id="lbX" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <figure class="lb-fig"><img id="lbImg" alt=""><figcaption><b id="lbT"></b><span id="lbM"></span></figcaption></figure>
+    <button class="lb-nav prev" type="button" id="lbP" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="lb-nav next" type="button" id="lbNx" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+</dialog>
+
+<footer>
+  <span class="bloom a"></span><span class="bloom b"></span>
+  <div class="marq" aria-hidden="true"><div class="track" id="fmarq"></div></div>
+  <div class="f-body">
+    <div class="wrap">
+      <div class="f-grid">
+        <div>
+          <div class="f-logos"><span class="f-logo"><img src="/assets/ida-logo.jpg" width="410" height="266" loading="lazy" alt="IDA, Indian Dental Association, Tirunelveli Branch logo"></span><span class="f-logo"><img src="/assets/ida-kudumbam.jpg" width="384" height="292" loading="lazy" alt="IDA Kudumbam (family) logo"></span></div>
+          <p class="f-about">The public information website of the Indian Dental Association, Tirunelveli Branch: the association, its history, its leadership and its work.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener" aria-label="Instagram, @ida_tirunelveli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          </div>
+        </div>
+        <div class="f-col"><h4>Explore</h4><a href="/about">About, history &amp; leadership</a><a href="/directories">Directories</a><a href="#top" aria-current="page">Gallery</a><a href="/calendar">Calendar</a><a href="/matrimony">Matrimony</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
+        <div class="f-col"><h4>Public information</h4><a href="#top">Photographs</a><a href="/contact">Enquiries</a><a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">Instagram</a></div>
+        <div class="f-col"><h4>Contact</h4>
+          <div class="cl"><span>Address</span><span>Johnson Dental Care, 4/148, Shanthi Nagar First Street, Palayamkottai, Tirunelveli 627002</span></div>
+          <div class="cl"><span>Email</span><span>idatirunelveli@gmail.com</span></div>
+          <div class="cl"><span>Phone</span><span>+91 73974 62025</span></div>
+          <div class="cl"><span>Social</span><span><a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">@ida_tirunelveli</a></span></div>
+        </div>
+      </div>
+      <div class="f-bottom"><span>© 2026 Indian Dental Association, Tirunelveli Branch</span></div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="search" id="searchDialog" aria-label="Search">
+  <div class="s-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="siteSearch">Search the website</label>
+    <input id="siteSearch" type="search" placeholder="Search pages and member dentists…">
+    <button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="s-body">
+    <h3>Browse by section</h3>
+    <div class="s-links"><a href="/about" data-search-close>About, history &amp; leadership</a><a href="/directories" data-search-close>Directories</a><a href="#top" data-search-close aria-current="page">Gallery</a><a href="/calendar" data-search-close>Calendar</a><a href="/matrimony" data-search-close>Matrimony</a><a href="/careers" data-search-close>Careers</a><a href="/contact" data-search-close>Contact</a></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+

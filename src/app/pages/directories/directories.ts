@@ -1,27 +1,19 @@
-import { Component, NgZone, OnDestroy, afterNextRender, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Shell } from '../../core/shell';
-import { initDirectories } from './directories.legacy';
+import { AfterViewInit, Component, ElementRef, ViewEncapsulation, inject } from '@angular/core';
+import { mountPage } from '../../core/mount-page';
+import markup from './directories.body.html';
 
+/** Directories page. The markup, styles and behaviour come from the approved design (main link v59). */
 @Component({
-  selector: 'app-directories',
-  imports: [RouterLink],
-  templateUrl: './directories.html',
-  preserveWhitespaces: true,
+  selector: 'ida-directories-page',
+  template: '',
+  styleUrl: './directories.css',
+  encapsulation: ViewEncapsulation.None,
+  host: { style: 'display: contents' },
 })
-export class Directories implements OnDestroy {
-  private readonly zone = inject(NgZone);
-  private readonly shell = inject(Shell);
-  private dispose?: () => void;
+export class DirectoriesPage implements AfterViewInit {
+  private host = inject(ElementRef<HTMLElement>);
 
-  constructor() {
-    afterNextRender(() => {
-      // DOM-heavy behaviour (search, parallax, animations) runs outside Angular's zone
-      this.dispose = this.zone.runOutsideAngular(() => initDirectories(this.shell.pageContext()));
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.dispose?.();
+  ngAfterViewInit(): void {
+    mountPage(this.host.nativeElement, markup, ["/data/directory-data.js", "/js/directories.js"]);
   }
 }

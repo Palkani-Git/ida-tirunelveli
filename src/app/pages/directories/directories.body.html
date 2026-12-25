@@ -1,0 +1,224 @@
+<!-- Directories page: the page markup. Behaviour is in public/js/directories.js, styles in directories.css. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Loader -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-item ld-orb"><svg class="ld-svg" viewBox="0 0 120 120">
+    <defs>
+      <linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2CC7F2"/><stop offset=".55" stop-color="#1E6BFF"/><stop offset="1" stop-color="#0B3BC0"/></linearGradient>
+      <linearGradient id="ldf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb4ff"/><stop offset="1" stop-color="#1650e6"/></linearGradient>
+      <clipPath id="ldClip"><path d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z"/></clipPath>
+    </defs>
+    <circle class="ld-halo" cx="60" cy="60" r="54"/>
+    <circle class="ld-track" cx="60" cy="60" r="54"/>
+    <circle class="ld-ring" id="ldRing" cx="60" cy="60" r="54" pathLength="100" transform="rotate(-90 60 60)"/>
+    <path class="ld-base" d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z"/>
+    <g clip-path="url(#ldClip)"><g id="ldLiquid" transform="translate(0 96)"><path class="ld-wave" d="M-40 0q10-3.5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V80H-40z" fill="url(#ldf)"/></g>
+      <path class="ld-gloss" d="M41 41c4-5 10-6 15-3"/></g>
+    <path class="ld-tooth" d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z" pathLength="100"/>
+    <g id="ldDot" transform="rotate(0 60 60)"><circle class="ld-dot" cx="60" cy="6" r="3.6"/></g>
+  </svg></div>
+  <div class="ld-item ld-name"><img class="ld-logo" src="/assets/ida-mark.png" width="419" height="144" alt="">Indian Dental Association<small>Tirunelveli Branch</small></div>
+  <div class="ld-item" id="ld-count">000</div>
+</div>
+
+<!-- Shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfd6ff"/><stop offset=".45" stop-color="#4d8dff"/><stop offset="1" stop-color="#0a3aa8"/></linearGradient>
+    <linearGradient id="blueStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4d8dff" stop-opacity=".25"/><stop offset=".5" stop-color="#1e6bff"/><stop offset="1" stop-color="#4d8dff" stop-opacity=".3"/></linearGradient>
+    <symbol id="idaMark" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="url(#g1)"/>
+      <circle cx="32" cy="32" r="26.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M22 20c3-2.6 6.4-2.6 10 0 3.6-2.6 7-2.6 10 0 3 2.8 2.8 8.6.6 13.4-1.2 2.6-1.6 5-2 8.6-.4 3.4-1.4 5.4-3 5.4-1.8 0-2.4-2.4-2.8-5.2-.4-2.8-1.2-4.2-2.8-4.2s-2.4 1.4-2.8 4.2c-.4 2.8-1 5.2-2.8 5.2-1.6 0-2.6-2-3-5.4-.4-3.6-.8-6-2-8.6-2.2-4.8-2.4-10.6.6-13.4z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-tooth" viewBox="24 25 72 72"><path d="M60 38C52 31 40 29 35 37C30 45 32 56 36 63C39 69 40 76 41 84C42 90 46 92 48 88C50 82 51 72 55 70C58 68 62 68 65 70C69 72 70 82 72 88C74 92 78 90 79 84C80 76 81 69 84 63C88 56 90 45 85 37C80 29 68 31 60 38Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <path id="toothOl" pathLength="80" d="M7.5 3.5c1.6-1 3.1-.8 4.5.2 1.4-1 2.9-1.2 4.5-.2 2.2 1.4 2.4 4.8 1.2 7.6-.7 1.6-.9 3.2-1.2 5.6-.3 2.4-1 3.8-2.1 3.8-1.2 0-1.6-1.6-1.9-3.5-.2-1.4-.5-2.4-1.5-2.4s-1.3 1-1.5 2.4c-.3 1.9-.7 3.5-1.9 3.5-1.1 0-1.8-1.4-2.1-3.8-.3-2.4-.5-4-1.2-5.6C5.1 8.3 5.3 4.9 7.5 3.5z"/>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tl">
+      <a href="tel:+917397462025">+91 73974 62025</a><span class="dot hide-sm" aria-hidden="true"></span>
+      <a class="hide-sm" href="mailto:idatirunelveli@gmail.com">idatirunelveli@gmail.com</a><span class="dot hide-sm" aria-hidden="true"></span>
+      <a class="hide-sm" href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">Instagram · @ida_tirunelveli</a>
+    </div>
+    <div class="tr">Indian Dental Association · Tirunelveli Branch</div>
+  </div>
+</div>
+
+<header class="site-header" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="IDA Tirunelveli Branch, home">
+      <img class="brand-logo" src="/assets/ida-mark.png" width="419" height="144" alt="">
+      <span><b>Tirunelveli Branch</b><small>Indian Dental Association</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="#top" aria-current="page">Directories</a>
+      <a href="/gallery">Gallery</a>
+      
+      <a href="/calendar">Calendar</a>
+      <a href="/matrimony">Matrimony</a>
+      <a href="/careers">Careers</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="h-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search this website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="pill dark" href="/contact">Contact us <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="d-head">
+    <span class="brand"><img class="brand-logo" src="/assets/ida-mark.png" width="419" height="144" alt=""><span><b>Tirunelveli Branch</b><small>Indian Dental Association</small></span></span>
+    <button class="icon-btn" type="button" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="/">Home <span>01</span></a>
+    <a href="/about">About, history &amp; leadership <span>02</span></a>
+    <a href="#top" aria-current="page">Directories <span>03</span></a>
+    <a href="/gallery">Gallery <span>04</span></a>
+    
+    <a href="/calendar">Calendar <span>05</span></a>
+    <a href="/matrimony">Matrimony <span>06</span></a>
+    <a href="/careers">Careers <span>07</span></a>
+    <a href="/contact">Contact <span>08</span></a>
+  </nav>
+  <a class="pill dark" href="/contact">Contact us <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+</aside>
+
+<main id="main">
+
+<!-- ================= PAGE HERO (Directories) ================= -->
+<section class="hero phero ev-hero dr-hero" id="top">
+  <div class="hero-card">
+    <div class="hc-bg" aria-hidden="true"></div>
+    <div class="layer stage pcards-stage" aria-hidden="true">
+      <div class="layer rings"><i></i><i></i><i></i></div>
+      <div class="dr-book-w" data-px="14"><div class="dr-book"><img src="/assets/directory-illustration.svg" width="600" height="440" alt=""></div></div>
+      <div class="pc-w w1" data-px="30"><div class="pc"><span class="av"></span><div><b></b><small></small></div></div></div>
+      <div class="pc-w w2" data-px="40"><div class="pc"><span class="av"></span><div><b></b><small></small></div></div></div>
+      <span class="spark" style="left:6%;top:8%"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+      <span class="spark" style="right:4%;top:2%;width:14px;height:14px;animation-delay:-1.2s"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+    </div>
+    <span class="orb3 b hide-m" style="width:40px;height:40px;right:46%;top:12%" data-depth="0.45" data-px="44" aria-hidden="true"><i></i></span>
+    <span class="orb3 p" style="width:22px;height:22px;right:4%;bottom:12%" data-depth="0.6" data-px="60" aria-hidden="true"><i style="animation-delay:-2s"></i></span>
+
+    <div class="hero-in">
+      <div class="hero-copy dr-copy">
+        <nav class="crumb hin" aria-label="Breadcrumb"><a href="/" data-home>Home</a><span aria-hidden="true">/</span><span aria-current="page">Directories</span></nav>
+        <p class="eyebrow hin e2">Member dentists · Tirunelveli district</p>
+        <h1><span class="ln"><span><em>Find a dentist</em></span></span></h1>
+        <p class="lede hin e4">Search the branch's member dentists by name, specialty or area. Every listing is shared with the member's consent.</p>
+        <div class="ctas hin e5">
+          <a class="pill white lg" href="#list" id="heroSearch">Search the directory <span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></a>
+          <span class="hero-count"><b id="heroCount">48</b> member dentists listed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 DIRECTORY ============ -->
+<section class="sec" id="list">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div class="l"><p class="eyebrow">01 · Directory</p><h2>Member dentists</h2><p class="intro">Type a doctor's name, a clinic, a specialty or an area. Results update as you type.</p></div>
+    </div>
+
+    <div class="dtool" id="dtool">
+      <div class="dsearch" id="dsearch">
+        <label for="dq" class="sr-only">Search dentists</label>
+        <svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="dq" type="search" placeholder="Search name, TNDC no., clinic, specialty, area" autocomplete="off" spellcheck="false" maxlength="60"
+          role="combobox" aria-expanded="false" aria-controls="dsug" aria-autocomplete="list" aria-describedby="dqHint">
+        <span class="ds-spin" aria-hidden="true"></span>
+        <button class="ds-clear" type="button" id="dqClear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <kbd class="ds-kbd" aria-hidden="true">/</kbd>
+        <ul class="dsug" id="dsug" role="listbox" aria-label="Suggestions" hidden></ul>
+      </div>
+      <label class="dsort"><span>Sort</span>
+        <select id="drSort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="spec">Specialty</option><option value="area">Area</option></select>
+      </label>
+    </div>
+    <p class="dq-hint" id="dqHint">Try: <button type="button" data-try="Orthodontics">Orthodontics</button><button type="button" data-try="Palayamkottai">Palayamkottai</button><button type="button" data-try="Lakshmi">Lakshmi</button></p>
+
+    <div class="dr-meta"><span id="resCount" aria-live="polite"></span><div class="dview" id="dview" role="group" aria-label="View as"><button type="button" data-v="cards" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="vl">Cards</span><span class="sr-only vs"> view</span></button><button type="button" data-v="table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/></svg><span class="vl">Table</span><span class="sr-only vs"> view</span></button></div></div>
+    <div class="dgrid" id="docs" aria-busy="true"></div>
+    <div class="ga-more">
+      <button class="pill dark" type="button" id="drMore" hidden>Show more dentists <span class="orb"><svg><use href="#i-plus"/></svg></span></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 02 ABOUT THIS LISTING ============ -->
+<section class="sec tint camp-sec" id="listing">
+  <div class="wrap">
+    <div class="howto reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+      <div class="howto-t">
+        <h3>About this listing</h3>
+        <p>The listing is for information only and shows professional details shared with each member's consent. To update your details, or to be removed, contact the branch office.</p>
+      </div>
+      <a class="pill glass" href="/contact">Contact the office <span class="orb"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="bloom a"></span><span class="bloom b"></span>
+  <div class="marq" aria-hidden="true"><div class="track" id="fmarq"></div></div>
+  <div class="f-body">
+    <div class="wrap">
+      <div class="f-grid">
+        <div>
+          <div class="f-logos"><span class="f-logo"><img src="/assets/ida-logo.jpg" width="410" height="266" loading="lazy" alt="IDA, Indian Dental Association, Tirunelveli Branch logo"></span><span class="f-logo"><img src="/assets/ida-kudumbam.jpg" width="384" height="292" loading="lazy" alt="IDA Kudumbam (family) logo"></span></div>
+          <p class="f-about">The public information website of the Indian Dental Association, Tirunelveli Branch: the association, its history, its leadership and its work.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener" aria-label="Instagram, @ida_tirunelveli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          </div>
+        </div>
+        <div class="f-col"><h4>Explore</h4><a href="/about">About, history &amp; leadership</a><a href="#top" aria-current="page">Directories</a><a href="/gallery">Gallery</a><a href="/calendar">Calendar</a><a href="/matrimony">Matrimony</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
+        <div class="f-col"><h4>Public information</h4><a href="/gallery">Photographs</a><a href="/contact">Enquiries</a><a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">Instagram</a></div>
+        <div class="f-col"><h4>Contact</h4>
+          <div class="cl"><span>Address</span><span>Johnson Dental Care, 4/148, Shanthi Nagar First Street, Palayamkottai, Tirunelveli 627002</span></div>
+          <div class="cl"><span>Email</span><span>idatirunelveli@gmail.com</span></div>
+          <div class="cl"><span>Phone</span><span>+91 73974 62025</span></div>
+          <div class="cl"><span>Social</span><span><a href="https://www.instagram.com/ida_tirunelveli" target="_blank" rel="noopener">@ida_tirunelveli</a></span></div>
+        </div>
+      </div>
+      <div class="f-bottom"><span>© 2026 Indian Dental Association, Tirunelveli Branch</span></div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="search" id="searchDialog" aria-label="Search">
+  <div class="s-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr-only" for="siteSearch">Search the website</label>
+    <input id="siteSearch" type="search" placeholder="Search pages and member dentists…">
+    <button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="s-body">
+    <h3>Browse by section</h3>
+    <div class="s-links"><a href="/about" data-search-close>About, history &amp; leadership</a><a href="#top" data-search-close aria-current="page">Directories</a><a href="/gallery" data-search-close>Gallery</a><a href="/calendar" data-search-close>Calendar</a><a href="/matrimony" data-search-close>Matrimony</a><a href="/careers" data-search-close>Careers</a><a href="/contact" data-search-close>Contact</a></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+

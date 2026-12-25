@@ -1,27 +1,19 @@
-import { Component, NgZone, OnDestroy, afterNextRender, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Shell } from '../../core/shell';
-import { initHome } from './home.legacy';
+import { AfterViewInit, Component, ElementRef, ViewEncapsulation, inject } from '@angular/core';
+import { mountPage } from '../../core/mount-page';
+import markup from './home.body.html';
 
+/** Home page. The markup, styles and behaviour come from the approved design (main link v59). */
 @Component({
-  selector: 'app-home',
-  imports: [RouterLink],
-  templateUrl: './home.html',
-  preserveWhitespaces: true,
+  selector: 'ida-home-page',
+  template: '',
+  styleUrl: './home.css',
+  encapsulation: ViewEncapsulation.None,
+  host: { style: 'display: contents' },
 })
-export class Home implements OnDestroy {
-  private readonly zone = inject(NgZone);
-  private readonly shell = inject(Shell);
-  private dispose?: () => void;
+export class HomePage implements AfterViewInit {
+  private host = inject(ElementRef<HTMLElement>);
 
-  constructor() {
-    afterNextRender(() => {
-      // DOM-heavy behaviour (search, parallax, animations) runs outside Angular's zone
-      this.dispose = this.zone.runOutsideAngular(() => initHome(this.shell.pageContext()));
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.dispose?.();
+  ngAfterViewInit(): void {
+    mountPage(this.host.nativeElement, markup, ["/data/gallery-data.js", "/data/directory-data.js", "/js/home.js"]);
   }
 }

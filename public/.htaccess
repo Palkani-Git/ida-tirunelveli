@@ -1,0 +1,22 @@
+# GoDaddy (cPanel / Apache): send every page address (/about, /gallery ...) to index.html,
+# so opening or refreshing any page works.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]
+
+# Gallery photo packs
+AddType application/wasm .wasm
+AddType image/svg+xml .svg
+AddType application/manifest+json .webmanifest
+
+# Let browsers keep photos and code for a while (the code files have unique names on every build)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType application/wasm "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

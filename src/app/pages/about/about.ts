@@ -1,27 +1,19 @@
-import { Component, NgZone, OnDestroy, afterNextRender, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Shell } from '../../core/shell';
-import { initAbout } from './about.legacy';
+import { AfterViewInit, Component, ElementRef, ViewEncapsulation, inject } from '@angular/core';
+import { mountPage } from '../../core/mount-page';
+import markup from './about.body.html';
 
+/** About page. The markup, styles and behaviour come from the approved design (main link v59). */
 @Component({
-  selector: 'app-about',
-  imports: [RouterLink],
-  templateUrl: './about.html',
-  preserveWhitespaces: true,
+  selector: 'ida-about-page',
+  template: '',
+  styleUrl: './about.css',
+  encapsulation: ViewEncapsulation.None,
+  host: { style: 'display: contents' },
 })
-export class About implements OnDestroy {
-  private readonly zone = inject(NgZone);
-  private readonly shell = inject(Shell);
-  private dispose?: () => void;
+export class AboutPage implements AfterViewInit {
+  private host = inject(ElementRef<HTMLElement>);
 
-  constructor() {
-    afterNextRender(() => {
-      // DOM-heavy behaviour (search, parallax, animations) runs outside Angular's zone
-      this.dispose = this.zone.runOutsideAngular(() => initAbout(this.shell.pageContext()));
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.dispose?.();
+  ngAfterViewInit(): void {
+    mountPage(this.host.nativeElement, markup, ["/data/gallery-data.js", "/js/about.js"]);
   }
 }
